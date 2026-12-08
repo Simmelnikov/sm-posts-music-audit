@@ -9,7 +9,14 @@
 body{margin:0;background:#FFFFFF;font-family:'Helvetica Neue', Helvetica, Arial, sans-serif}
 a{color:#111111}a:hover{color:#B8361A}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-@media (max-width: 700px){.kp{grid-template-columns:1fr !important}}
+@media (max-width: 700px){.kp{grid-template-columns:1fr !important}
+h1{font-size:32px !important;line-height:1.12 !important}
+[style*="text-align: justify"]{text-align:left !important}
+[id^="prices"] > div > div > span:last-child{white-space:nowrap;text-align:right}
+header nav{gap:14px 18px !important}
+[id^="start"] h2{font-size:28px !important}
+.kp > div > span{font-size:20px !important;padding:6px 14px 6px 12px !important}
+.kp > div > span svg{width:24px;height:24px}}
 .xr{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.6fr) 92px}
 .xh{background:#F3F3F3;color:#444444;border-right:1px solid #D4D4D4;border-bottom:1px solid #D4D4D4;padding:3px 6px;text-align:center;font-size:12px}
 .xc{border-right:1px solid #D4D4D4;border-bottom:1px solid #D4D4D4;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,12 +133,13 @@ img{max-width:100%}
 
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CCCCCC">Telegram / WhatsApp: +421907216638<br>E-mail: simeon.law@proton.me</p>
 </div>
-<form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<input type="hidden" name="form-name" value="lead"><input type="hidden" name="lang" value="ru"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+<form class="lead-form" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<input type="hidden" name="lang" value="ru"><p hidden><label>Leave empty <input name="bot-field"></label></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Как к вам обращаться<input type="text" name="name" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Ссылка на аккаунт<input type="url" name="account" required placeholder="instagram.com/…" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Telegram, WhatsApp или e-mail<input type="text" name="contact" required style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <button type="submit" style="align-self: flex-start; min-height: 50px; padding: 0 26px; border: 0; border-radius: 3px; background: #FFFFFF; color: #111111; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Отправить</button>
+<p class="form-msg" role="status" style="margin: 0; font-size: 15px; min-height: 1em"></p>
 <p style="margin: 0; font-size: 13px; color: #AAAAAA">Данные нужны только для ответа на заявку.</p>
 </form>
 </div>
@@ -252,12 +260,13 @@ img{max-width:100%}
 
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CCCCCC">Telegram / WhatsApp: +421907216638<br>E-mail: simeon.law@proton.me</p>
 </div>
-<form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<input type="hidden" name="form-name" value="lead"><input type="hidden" name="lang" value="en"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+<form class="lead-form" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<input type="hidden" name="lang" value="en"><p hidden><label>Leave empty <input name="bot-field"></label></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Your name<input type="text" name="name" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Account link<input type="url" name="account" required placeholder="instagram.com/…" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Telegram, WhatsApp or e-mail<input type="text" name="contact" required style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <button type="submit" style="align-self: flex-start; min-height: 50px; padding: 0 26px; border: 0; border-radius: 3px; background: #FFFFFF; color: #111111; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Send</button>
+<p class="form-msg" role="status" style="margin: 0; font-size: 15px; min-height: 1em"></p>
 <p style="margin: 0; font-size: 13px; color: #AAAAAA">We only use your details to reply to your request.</p>
 </form>
 </div>
@@ -378,12 +387,13 @@ img{max-width:100%}
 
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CCCCCC">Telegram / WhatsApp: +421907216638<br>E-Mail: simeon.law@proton.me</p>
 </div>
-<form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<input type="hidden" name="form-name" value="lead"><input type="hidden" name="lang" value="de"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+<form class="lead-form" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<input type="hidden" name="lang" value="de"><p hidden><label>Leave empty <input name="bot-field"></label></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Ihr Name<input type="text" name="name" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Link zum Account<input type="url" name="account" required placeholder="instagram.com/…" style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #CCCCCC">Telegram, WhatsApp oder E-Mail<input type="text" name="contact" required style="min-height: 46px; border: 0; border-bottom: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; padding: 0 2px; font: inherit; font-size: 17px"></label>
 <button type="submit" style="align-self: flex-start; min-height: 50px; padding: 0 26px; border: 0; border-radius: 3px; background: #FFFFFF; color: #111111; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Senden</button>
+<p class="form-msg" role="status" style="margin: 0; font-size: 15px; min-height: 1em"></p>
 <p style="margin: 0; font-size: 13px; color: #AAAAAA">Ihre Daten nutzen wir nur, um auf Ihre Anfrage zu antworten.</p>
 </form>
 </div>
@@ -404,6 +414,26 @@ function setLang(l){
   try{history.replaceState(null,'',l==='ru'?location.pathname:'?lang='+l);}catch(e){}
 }
 var q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='de') setLang(q);
+
+var MSG={
+ ru:{sending:'Отправляем…',ok:'Спасибо! Заявка отправлена, мы скоро свяжемся с вами.',err:'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram: +421907216638.'},
+ en:{sending:'Sending…',ok:'Thank you! Your request has been sent, we will contact you soon.',err:'Could not send your request. Please try again or message us on Telegram: +421907216638.'},
+ de:{sending:'Wird gesendet…',ok:'Danke! Ihre Anfrage ist angekommen, wir melden uns in Kürze.',err:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns auf Telegram: +421907216638.'}};
+document.querySelectorAll('form.lead-form').forEach(function(f){
+ f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var lang=f.querySelector('[name=lang]').value, m=MSG[lang], msg=f.querySelector('.form-msg'), btn=f.querySelector('[type=submit]');
+  var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
+  btn.disabled=true; msg.style.color='#CCCCCC'; msg.textContent=m.sending;
+  try{
+   var r=await fetch('/.netlify/functions/send-telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   var j=await r.json().catch(function(){return {};});
+   if(!r.ok||!j.ok) throw new Error('fail');
+   f.reset(); msg.style.color='#7DDB9A'; msg.textContent=m.ok;
+  }catch(err){ msg.style.color='#FF8A73'; msg.textContent=m.err; }
+  btn.disabled=false;
+ });
+});
 </script>
 </body>
 </html>
