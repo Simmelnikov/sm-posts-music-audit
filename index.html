@@ -13,6 +13,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smpostsmusicaudit.com/">
+<link rel="alternate" hreflang="ru" href="https://smpostsmusicaudit.com/">
+<link rel="alternate" hreflang="en" href="https://smpostsmusicaudit.com/en/">
+<link rel="alternate" hreflang="de" href="https://smpostsmusicaudit.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://smpostsmusicaudit.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SM Posts Music Audit: проверка музыки в Reels</title>
 <meta name="description" content="Проверяем музыку в ваших Reels вручную на риск штрафа за нарушение авторского права. Бесплатная проверка 5 роликов.">
@@ -477,9 +482,9 @@ var titles={ru:'SM Posts Music Audit: проверка музыки в Reels',en
 function setLang(l){
   document.querySelectorAll('[data-lang]').forEach(function(el){el.hidden=el.getAttribute('data-lang')!==l;});
   document.documentElement.lang=l; document.title=titles[l];
-  try{history.replaceState(null,'',l==='ru'?location.pathname:'?lang='+l);}catch(e){}
+  try{history.replaceState(null,'',(l==='ru'?'/':'/'+l+'/')+location.hash);}catch(e){}
 }
-var q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='de') setLang(q);
+var q=new URLSearchParams(location.search).get('lang')||(location.pathname.match(/^\/(en|de)\//)||[])[1]||document.documentElement.lang; if(q==='en'||q==='de'||q==='ru') setLang(q);
 
 var MSG={
  ru:{sending:'Отправляем…',ok:'Спасибо! Заявка отправлена, мы скоро свяжемся с вами.',err:'Не удалось отправить заявку. Попробуйте ещё раз или оставьте заявку в Telegram.'},
