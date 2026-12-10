@@ -10,15 +10,15 @@ const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 
 const TEXTS = {
   ru: {
-    hello: 'Здравствуйте! Это SM Posts Music Audit: мы вручную проверяем музыку в ваших Reels на риск штрафа за авторское право.\n\nЧтобы оставить заявку, напишите одним сообщением:\n1. Как к вам обращаться\n2. Ссылку на аккаунт (Instagram, TikTok и т. п.)\n3. Что вас беспокоит, если есть вопрос\n\nПервые 5 роликов проверим бесплатно.',
+    hello: 'Здравствуйте! Это SM Posts Music Audit: мы вручную проверяем музыку в ваших Reels на риск штрафа за потенциальное нарушение авторского права.\n\nЧтобы оставить заявку, напишите одним сообщением:\n1. Как к вам обращаться\n2. Ссылку на аккаунт (Instagram, TikTok и т. п.)\n3. Что вас беспокоит, если есть вопрос\n\nПервые 5 роликов проверим бесплатно.',
     thanks: 'Спасибо! Заявка получена, мы ответим вам здесь в ближайшее время.',
   },
   en: {
-    hello: 'Hello! This is SM Posts Music Audit: we check the music in your Reels by hand for the risk of a copyright fine.\n\nTo send a request, write in one message:\n1. Your name\n2. A link to your account (Instagram, TikTok, etc.)\n3. Your question, if you have one\n\nWe check your first 5 videos for free.',
+    hello: 'Hello! This is SM Posts Music Audit: we check the music in your Reels by hand for the risk of a fine for potential copyright infringement.\n\nTo send a request, write in one message:\n1. Your name\n2. A link to your account (Instagram, TikTok, etc.)\n3. Your question, if you have one\n\nWe check your first 5 videos for free.',
     thanks: 'Thank you! We have received your request and will reply here soon.',
   },
   de: {
-    hello: 'Hallo! Hier ist SM Posts Music Audit: Wir prüfen die Musik in Ihren Reels von Hand auf das Risiko einer Abmahnung.\n\nFür eine Anfrage schreiben Sie uns in einer Nachricht:\n1. Ihren Namen\n2. Den Link zu Ihrem Account (Instagram, TikTok usw.)\n3. Ihre Frage, falls Sie eine haben\n\nDie ersten 5 Videos prüfen wir kostenlos.',
+    hello: 'Hallo! Hier ist SM Posts Music Audit: Wir prüfen die Musik in Ihren Reels von Hand auf das Risiko einer Abmahnung wegen möglicher Urheberrechtsverletzung.\n\nFür eine Anfrage schreiben Sie uns in einer Nachricht:\n1. Ihren Namen\n2. Den Link zu Ihrem Account (Instagram, TikTok usw.)\n3. Ihre Frage, falls Sie eine haben\n\nDie ersten 5 Videos prüfen wir kostenlos.',
     thanks: 'Danke! Ihre Anfrage ist angekommen, wir antworten Ihnen hier in Kürze.',
   },
 };
