@@ -11,7 +11,8 @@ exports.handler = async (event) => {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
-    return { statusCode: 500, body: JSON.stringify({ ok: false, error: 'Bot is not configured' }) };
+    const missing = [!token && 'TELEGRAM_BOT_TOKEN', !chatId && 'TELEGRAM_CHAT_ID'].filter(Boolean).join(', ');
+    return { statusCode: 500, body: JSON.stringify({ ok: false, error: 'Bot is not configured, missing: ' + missing }) };
   }
 
   let data;
@@ -42,7 +43,7 @@ exports.handler = async (event) => {
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) {
-      return { statusCode: 502, body: JSON.stringify({ ok: false, error: 'Telegram error' }) };
+      return { statusCode: 502, body: JSON.stringify({ ok: false, error: 'Telegram error: ' + (out.description || res.status) }) };
     }
     return { statusCode: 200, body: JSON.stringify({ ok: true }) };
   } catch (e) {
