@@ -33,6 +33,10 @@ header nav{gap:14px 18px !important}
 .xc{border-right:1px solid #D4D4D4;border-bottom:1px solid #D4D4D4;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 img{max-width:100%}
+
+.reveal-ready .rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv-delay,0s)}
+.reveal-ready .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal-ready .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -489,6 +493,32 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
   btn.disabled=false;
  });
 });
+
+(function(){
+ if(!('IntersectionObserver' in window)) return;
+ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var sel='[data-lang] section > *, [data-lang] footer > *, [data-lang] .kp > *, [data-lang] .why-quick > div > div, [data-lang] [id^="prices"] > div > div > div, [data-lang] .cases li';
+ var els=[].slice.call(document.querySelectorAll(sel));
+ var seen=new Set();
+ els=els.filter(function(e){ // animate the innermost listed items, not their wrappers twice
+   for(var p=e.parentElement;p;p=p.parentElement){ if(els.indexOf(p)>-1 && p.querySelector(sel)) { } }
+   return true;});
+ // skip wrappers that contain other targets
+ els=els.filter(function(e){ return !els.some(function(o){return o!==e && e.contains(o);}); });
+ document.documentElement.classList.add('reveal-ready');
+ var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+ },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+ els.forEach(function(e){
+   e.classList.add('rv');
+   var sib=[].slice.call(e.parentElement.children).filter(function(c){return els.indexOf(c)>-1;});
+   var i=sib.indexOf(e); e.style.setProperty('--rv-delay',Math.min(i,5)*0.06+'s');
+   io.observe(e);
+ });
+ addEventListener('scroll',function(){ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){ els.forEach(function(e){ if(e.getBoundingClientRect().height>0) e.classList.add('in'); }); } },{passive:true});
+ // safety: never leave content hidden
+ setTimeout(function(){ els.forEach(function(e){ var r=e.getBoundingClientRect(); if(r.height>0 && r.top<innerHeight) e.classList.add('in'); }); },1500);
+})();
 </script>
 </body>
 </html>
