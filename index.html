@@ -71,6 +71,10 @@ img{max-width:100%}
 .mo-ready .mo-h.in .wi{transform:none}
 .mo-ready .chat-bubble.mo-b{opacity:0;transform:translateY(10px) scale(.97);transform-origin:0 100%;transition:opacity .35s ease-out,transform .5s cubic-bezier(.34,1.56,.64,1)}
 .mo-ready .chat-bubble.mo-b.in{opacity:1;transform:none}
+.mo-ready .mo-l{opacity:0;transform:translateY(8px);transition:opacity .5s ease-out,transform .6s cubic-bezier(.19,1,.22,1)}
+.mo-ready span.mo-l{display:inline-block}
+.mo-ready .typing-row.mo-l{display:flex}
+.mo-ready .mo-l.in{opacity:1;transform:none}
 .mo-ready .typing-row.done .typing-dots{opacity:0;width:0;transition:opacity .3s,width .3s}
 a[href^="#start"],a[href*="t.me/"],button[type=submit]{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,filter .2s;will-change:transform}
 @media (hover:hover){
@@ -90,7 +94,7 @@ a[href^="#start"]:active,a[href*="t.me/"]:active,button[type=submit]:active{tran
 }
 html.lenis-on{scroll-behavior:auto!important}
 @media (prefers-reduced-motion: reduce){
- .mo-ready .mo-h .wi,.mo-ready .chat-bubble.mo-b,.mo-ready img.mo-zoom{transform:none!important;opacity:1!important;transition:none!important}
+ .mo-ready .mo-h .wi,.mo-ready .mo-l,.mo-ready .chat-bubble.mo-b,.mo-ready img.mo-zoom{transform:none!important;opacity:1!important;transition:none!important}
 }
 
 .xl-anim .xc{transition:background-color .35s ease,color .35s ease}
@@ -629,12 +633,23 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
    });
  });
 
- // 3. chat bubbles appear one after another
+ // 3. hero text: questions appear line by line, then the bold line, the typing row and the chat bubbles one by one
  [].forEach.call(document.querySelectorAll('.typing-row'),function(row){
    var bs=[],el=row.nextElementSibling; while(el&&el.classList.contains('chat-bubble')){bs.push(el);el=el.nextElementSibling;}
-   if(!bs.length) return;
+   var host=row.parentNode, lines=[];
+   [].slice.call(host.childNodes).forEach(function(n){
+     if(n===row||bs.indexOf(n)>-1) return;
+     if(n.nodeType===3){ if(!n.nodeValue.trim()) return; var sp=document.createElement('span'); sp.className='mo-l'; host.insertBefore(sp,n); sp.appendChild(n); lines.push(sp); }
+     else if(n.nodeType===1&&n.nodeName!=='BR'){ n.classList.add('mo-l'); lines.push(n); }
+   });
+   row.classList.add('mo-l');
    bs.forEach(function(b){b.classList.add('mo-b');});
-   once(row,function(){ bs.forEach(function(b,i){ setTimeout(function(){b.classList.add('in'); if(i===bs.length-1) setTimeout(function(){row.classList.add('done');},600);}, 350+i*750); }); },'0px 0px -5% 0px');
+   var t=0;
+   once(host,function(){
+     lines.forEach(function(l,i){ setTimeout(function(){l.classList.add('in');}, t=i*260); });
+     t+=420; setTimeout(function(){row.classList.add('in');},t);
+     bs.forEach(function(b,i){ setTimeout(function(){b.classList.add('in'); if(i===bs.length-1) setTimeout(function(){row.classList.add('done');},600);}, t+700+i*750); });
+   },'0px 0px -5% 0px');
  });
 
  // 4. photos settle from a slight zoom
