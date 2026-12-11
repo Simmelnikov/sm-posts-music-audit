@@ -80,6 +80,14 @@ html.lenis-on{scroll-behavior:auto!important}
 @media (prefers-reduced-motion: reduce){
  .mo-ready .mo-h .wi,.mo-ready .chat-bubble.mo-b,.mo-ready img.mo-zoom{transform:none!important;opacity:1!important;transition:none!important}
 }
+
+.xl-anim .xc{transition:background-color .35s ease,color .35s ease}
+.xl-anim .xr.xl-row .xh{transition:color .3s}
+.xl-anim .xr.xl-wait .xh{color:#C9C9C6}
+.xl-anim .xc.xl-pop{animation:xlpop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes xlpop{0%{transform:scale(.92)}100%{transform:none}}
+.xl-anim .xl-caret::after{content:'';display:inline-block;width:1px;height:1em;margin-left:1px;vertical-align:-2px;background:#111;animation:xlblink .8s steps(1) infinite}
+@keyframes xlblink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -641,6 +649,51 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
    var id=a.getAttribute('href').slice(1), el=id&&document.getElementById(id); if(!el||!el.offsetParent) return;
    e.preventDefault(); go(el.getBoundingClientRect().top+scrollY-12); history.replaceState(null,'','#'+id);
+ });
+})();
+
+(function(){
+ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(!('IntersectionObserver' in window)) return;
+ [].forEach.call(document.querySelectorAll('figure'),function(fig){
+   var xrs=[].slice.call(fig.querySelectorAll('.xr')); if(xrs.length<3) return;
+   var rows=xrs.filter(function(r){var n=+(r.querySelector('.xh')||{}).textContent; return n>=2;});
+   if(!rows.length) return;
+   var sheet=xrs[0].parentNode, bars=sheet.children;
+   var countEl=null, nameBox=null, fx=null;
+   [].forEach.call(sheet.querySelectorAll('span'),function(sp){
+     if(!countEl && /^\d+\s/.test(sp.textContent) && sp.children.length===0 && sp.style.justifySelf==='end') countEl=sp;
+   });
+   var fbar=[].filter.call(bars,function(b){return /fx/.test(b.textContent) && !b.classList.contains('xr');})[0];
+   if(fbar){ nameBox=fbar.children[0]; fx=fbar.children[2]; }
+   var data=rows.map(function(r){
+     var c=[].slice.call(r.querySelectorAll('.xc'));
+     return {row:r,cells:c,text:c.map(function(x){return x.textContent;}),
+       bg:c[2]&&c[2].style.backgroundColor, col:c[2]&&c[2].style.color, ol:c[2]&&c[2].style.outline};
+   });
+   var sel=data[0].cells[2], selOl=sel.style.outline, finalFx=fx&&fx.textContent, finalName=nameBox&&nameBox.textContent;
+   var countFinal=countEl&&countEl.textContent, countN=countEl?parseInt(countFinal,10):0, countWord=countEl?countFinal.replace(/^\d+/,''):'';
+   // empty state
+   fig.classList.add('xl-anim');
+   data.forEach(function(d){ d.row.classList.add('xl-row','xl-wait'); d.cells.forEach(function(c){c.textContent=' ';}); var k=d.cells[2]; k.style.backgroundColor='transparent'; k.style.color='#000'; k.style.outline='none'; });
+   if(fx) fx.textContent=' '; if(countEl) countEl.textContent='0'+countWord;
+   function type(el,txt,ms,done){ var i=0,step=Math.max(12,ms/Math.max(1,txt.length)); el.classList.add('xl-caret');
+     (function t(){ i++; el.textContent=txt.slice(0,i)||' '; if(i<txt.length) setTimeout(t,step); else {el.classList.remove('xl-caret'); done&&done();} })(); }
+   function select(cell,name){ data.forEach(function(d){d.cells[2].style.outline='none';}); cell.style.outline=selOl||'2px solid #1E6B3C'; cell.style.outlineOffset='-2px'; if(nameBox) nameBox.textContent=name; }
+   function run(){
+     if(countEl){ var t0=performance.now(); (function st(now){ var k=Math.min(1,(now-t0)/4200); countEl.textContent=Math.round(countN*(1-Math.pow(1-k,3)))+countWord; if(k<1) requestAnimationFrame(st); else countEl.textContent=countFinal; })(t0); }
+     var i=0;
+     (function next(){
+       if(i>=data.length){ setTimeout(function(){ select(sel,finalName); if(fx) fx.textContent=finalFx; },450); return; }
+       var d=data[i], n=i+2; d.row.classList.remove('xl-wait');
+       type(d.cells[0],d.text[0],180,function(){ type(d.cells[1],d.text[1],260,function(){
+         var k=d.cells[2]; select(k,'C'+n); if(fx) fx.textContent=' ';
+         setTimeout(function(){ k.textContent=d.text[2]; if(fx) fx.textContent=d.text[2]; k.style.backgroundColor=d.bg; k.style.color=d.col; k.classList.remove('xl-pop'); void k.offsetWidth; k.classList.add('xl-pop'); i++; setTimeout(next,260); },220);
+       }); });
+     })();
+   }
+   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); setTimeout(run,500);} }); },{threshold:0.35});
+   io.observe(sheet);
  });
 })();
 </script>
