@@ -56,6 +56,15 @@ header nav{gap:14px 18px !important}
 @media (max-width:700px){.xr{grid-template-columns:22px minmax(0,1fr) minmax(0,1.1fr) 82px}.xc{padding:8px 6px;font-size:12px}.xk{padding:5px 4px!important}.pill{font-size:11px;padding:2px 7px;min-width:38px}}
 .xl-panel span{white-space:nowrap}
 @media (max-width:700px){.hero-cta{padding-top:0!important}.hero-cta>div{flex-direction:column;align-self:stretch}.hero-cta a{justify-content:center;white-space:nowrap;padding:0 20px!important}}
+.hero-cta a{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background-color .25s ease,color .25s ease,translate .25s ease-out}
+.hero-cta a svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover){
+.hero-cta a[href^="#start"]:hover{background:#000!important;transform:translateY(-2px);box-shadow:0 2px 4px rgba(17,17,17,.14),0 18px 34px -12px rgba(17,17,17,.55)!important}
+.hero-cta a[href^="#start"]:hover svg{transform:translateX(5px)}
+.hero-cta a[href^="#prices"]:hover{background:#111111!important;color:#FFFFFF!important;transform:translateY(-2px)}
+}
+.hero-cta a:active{transform:translateY(0) scale(.96)!important;transition-duration:.12s}
+.hero-cta a:focus-visible{outline:2px solid #E5482F;outline-offset:3px}
 .xl-head{font-size:11px!important;font-weight:600!important;letter-spacing:.07em;text-transform:uppercase;color:#7A7974!important}
 .xh{background:#FAFAF8;color:#A8A7A2;border-right:1px solid #EDECE8;border-bottom:1px solid #EDECE8;padding:5px 6px;text-align:center;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
 .xc{border-right:1px solid #F0EFEB;border-bottom:1px solid #F0EFEB;padding:9px 10px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1C1C1A;font-size:13px}
@@ -647,6 +656,14 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
 
  // 4. photos settle from a slight zoom
  [].forEach.call(document.querySelectorAll('img[data-photo]'),function(im){ if(im.width<120 && im.offsetWidth<120) return; im.classList.add('mo-zoom'); once(im,function(){im.classList.add('in');}); });
+
+ // 4b. hero buttons lean slightly toward the cursor (mouse only)
+ if(matchMedia('(pointer:fine)').matches){
+  [].forEach.call(document.querySelectorAll('.hero-cta a'),function(a){
+   a.addEventListener('mousemove',function(e){ var r=a.getBoundingClientRect(), x=(e.clientX-r.left-r.width/2)/r.width, y=(e.clientY-r.top-r.height/2)/r.height; a.style.translate=(x*8).toFixed(1)+'px '+(y*6).toFixed(1)+'px'; });
+   a.addEventListener('mouseleave',function(){ a.style.translate='0 0'; });
+  });
+ }
 
  // 5. smooth wheel scrolling, desktop with a mouse only
  if(!(matchMedia('(pointer:fine)').matches && matchMedia('(hover:hover)').matches)) return;
