@@ -32,8 +32,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @keyframes tdot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 @media (prefers-reduced-motion: reduce){.typing-dots i{animation:none;opacity:.6}}
 header a, header button{text-decoration:none !important;text-underline-offset:4px}
-header a:hover, header button:hover{text-decoration:underline !important}
-header a[aria-label]:hover{text-decoration:none !important}
+header a, header button{transition:opacity .2s ease, color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1)}
+header nav a, header nav button{display:inline-block}
+@media (hover:hover){header a:hover, header button:hover{opacity:.55;transform:translateY(-1px);color:inherit !important}
+header a[aria-label]:hover{opacity:1;transform:scale(1.03)}}
 @media (max-width: 700px){.kp{grid-template-columns:1fr !important;row-gap:28px !important}
 header + section{padding-top:28px !important}
 h1{font-size:32px !important;line-height:1.12 !important}
