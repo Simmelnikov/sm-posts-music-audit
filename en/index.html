@@ -67,6 +67,13 @@ header nav{gap:14px 18px !important}
 }
 .hero-cta a:active{transform:translateY(0) scale(.96)!important;transition-duration:.12s}
 .hero-cta a:focus-visible{outline:2px solid #E5482F;outline-offset:3px}
+.cases li a{transition:color .2s ease,text-decoration-color .2s ease}
+.cases li a::after{content:'\2197';position:absolute;right:4px;top:13px;font-size:15px;line-height:1;color:#FF5A36;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cases li a::before{content:'';position:absolute;inset:0}
+.cases li{position:relative;padding-right:28px !important;transition:background-color .2s ease}
+@media (hover:hover){.cases li:hover{background:linear-gradient(90deg,rgba(255,90,54,.06),rgba(255,90,54,0))}
+.cases li a:hover{color:#FF5A36 !important;text-decoration-color:#FF5A36 !important}
+.cases li:hover a::after{transform:translate(3px,-3px)}}
 .xl-head{font-size:11px!important;font-weight:600!important;letter-spacing:.07em;text-transform:uppercase;color:#7A7974!important}
 .xh{background:#FAFAF8;color:#A8A7A2;border-right:1px solid #EDECE8;border-bottom:1px solid #EDECE8;padding:5px 6px;text-align:center;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
 .xc{border-right:1px solid #F0EFEB;border-bottom:1px solid #F0EFEB;padding:9px 10px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1C1C1A;font-size:13px}
