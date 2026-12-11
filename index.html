@@ -569,7 +569,7 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
    return true;});
  // skip wrappers that contain other targets
  els=els.filter(function(e){ return !els.some(function(o){return o!==e && e.contains(o);}); });
- els=els.filter(function(e){ return !e.querySelector('h1') && e.tagName!=='H1'; });
+ els=els.filter(function(e){ return !e.querySelector('h1') && e.tagName!=='H1' && !e.closest('section[id^="start"]'); });
  document.documentElement.classList.add('reveal-ready');
  var io=new IntersectionObserver(function(entries){
    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
@@ -593,6 +593,7 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
 
  // 1. headings: split into words, then animate line by line
  [].forEach.call(document.querySelectorAll('[data-lang] h2'),function(h){
+   if(h.closest('section[id^="start"]')) return;
    var ok=[].every.call(h.childNodes,function(n){return n.nodeType===3||n.nodeName==='BR';});
    if(!ok||!h.textContent.trim()) return;
    var frag=document.createDocumentFragment();
